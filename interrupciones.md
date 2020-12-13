@@ -51,3 +51,5 @@ Con las funciones **sei() y cli()** (<avr/interrupts.h>) se puede configurar dic
 En el bit **INTF0** nos mostrará si se ha producido una interrupción INT0. Si I=1 (SREG), INT0=1 (GIMSK) y se produce una interrupción en el pin INT0, la MCU saltará al vector de interrupción INT0 y el Flag se pondrá a 0 al finalizar la rutina de interrupción. Nota: Este flag siempre está a 0 si INTO se configura por nivel.
 
 En el bit **PCIF** nos mostrará si se ha producido una interrupción por PCINTx. Si I=1 PCIE=1 y se produce interrupción PCINTx, la MCU saltará a la rutina de interrupción PCINT y cuando termine esta, el flag PCIF se pondrá a 0.
+
+![GIFR](./Fotos_interrup/GIFR.png)
