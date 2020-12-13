@@ -9,7 +9,7 @@ El **Attiny85** tiene dos fuentes posibles de interrupción externa:
 
 El **Attiny85** maneja varios vectores de interrupción y en este caso nos interesan las interrupciones producidas por acción en un **pin externo**:
 
-![Vector_Interrupción](./fotos_interrup/Vectores_int_Ext.png)
+![Vector_Interrupción](./Fotos_interrup/Vectores_int_Ext.png)
 
 El **programa** debe habilitar la posibilidad de que se produzcan interrupciones y cuando se produzca la interrupción se llamará a la rutina de interrupción afectada.
 
@@ -29,22 +29,22 @@ Los registros implicados para configurar correctamente las interrupciones extern
 Este bit **se pone a 0 por hardware** después de producirse una interrupción y se puede habilitar con la instrucción **RETI** para que se puedan producir otras interrupciones una vez atendida la interrupción producida (última instrucción de la rutina de interrupción).  
 Con las funciones **sei() y cli()** (<avr/interrupts.h>) se puede configurar dicho bit de interrupción.
 
-![SREG](./fotos_interrup/SREG.png)
+![SREG](./Fotos_interrup/SREG.png)
 
 
 * **GIMSK**: con este registro habilitamos que interrupción externa usaremos **INT0 o PCINTx**
 
-![GIMSK](./fotos_interrup/GIMSK.png)
+![GIMSK](./Fotos_interrup/GIMSK.png)
 
 * **PCMSK**: Con dicho registro seleccionamos de forma individual que pin de **PCINT[5:0]** queremos configurar como interrupción por cambio de nivel.
 
-![PCMSK](./fotos_interrup/PCMSK.png)
+![PCMSK](./Fotos_interrup/PCMSK.png)
 
 * **MCUCR**: Configurando los **bits 1:0** Interrupt Sense Control **ISC0[1:0]** elegiremos el modo en el cual trabaja la interrupión INT0, por flanco, nivel bajo o cualquier cambio.
 
-![MCUCR](./fotos_interrup/MCUCR.png)
+![MCUCR](./Fotos_interrup/MCUCR.png)
 
-![ICS01-00](./fotos_interrup/Conf_INT0.png)
+![ICS01-00](./Fotos_interrup/Conf_INT0.png)
 
 * **GIFR**: Registro que nos mostrará los **FLAGS** generales de las interrupciones externas INT0-PCINTx.
 
