@@ -32,7 +32,6 @@ if (CHECKBIT(ADCSRA,ADEN)){
   CLEARBIT(ADCSRA,ADEDN);
 }
 
-
 ```
 * Arduino nos ofrece las siguientes funciones para manipulación/testeo de bits:
 
@@ -47,7 +46,7 @@ bit_is_set(sfr, bit);
 
 ## Clock.
 
-* Por defecto el Attiny viene con la configuración de fuses del CKSEL = 0010  SUT = 10 y CKDIV8 = 0 (programado ), por lo que el reloj de 8MHz sufre un preescalado de 8, resultando un reloj de 1 MHz. si CKDIV8 no se programa, CKSEL =0000 (Factor de división 1 => 8Mhz ).
+* Por defecto el Attiny viene con la configuración de fuses del **CKSEL** = 0010  **SUT** = 10 y **CKDIV8** = 0 (programado ), por lo que el reloj de 8MHz sufre un preescalado de 8, resultando un reloj de 1 MHz. si CKDIV8 no se programa, CKSEL =0000 (Factor de división 1 => 8Mhz ).
 
 * Podemos ver los valores de los FUSES usando por ejemplo el programador TL866 ( SW MiniPro v6.85 ):
 
@@ -56,3 +55,5 @@ bit_is_set(sfr, bit);
 * **Nota:**  check marcado es un "0" ( "0" = programado )
 
 ![CKSEL](./fotos/Fuses_CKSEL.png)
+
+* **Nota:** la función **delay(ms)** coincide con el cálculo de milisegundos cuando el reloj está a 1MHz configurado.
