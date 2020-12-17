@@ -1,6 +1,6 @@
 
 
-### Variables
+## Variables
 
 * La **Arquitectura del AVR** tiene **32 registros de trabajo** que dotan de eficiencia al código C ya que estos registros trabajan directamente sobre una **ALU** donde se puede operar con dos de ellos y devolver el resultado al registro en **un único ciclo de reloj**.
 
@@ -60,6 +60,6 @@ bit_is_set(sfr, bit);
 
 ## Interrupciones
 
-* Después de finalizar una rutina de interrución, las interrupciones se vuelven a habilitar automáticamente, esto se debe tener en cuenta por si quieres controlar cuando habilitar o no las interrupciones (esto es importante).
+* Después de finalizar una rutina de interrupción, las interrupciones se vuelven a habilitar automáticamente, esto se debe tener en cuenta por si quieres controlar cuando habilitar o no las interrupciones (esto es importante).
 
-* En la rutina de interrupción no se debe poner casi código, una opción en poner solo "cli()"" al principio para que no se produzcan más interrupciones mientras se ejecuta dicha interrupción y alguna variable tipo booleana a nivel de flag ( tipo volatile ) para poder controlar el paso por el vector de interrupción al volver de la interrupción y en función de ello actuar.
+* En la rutina de interrupción no se debe poner casi código, una opción en poner solo "cli()" al principio para que no se produzcan más interrupciones mientras se ejecuta dicha interrupción y alguna variable tipo booleana a nivel de flag ( tipo volatile ) para poder controlar el paso por el vector de interrupción al volver de la interrupción y en función de ello actuar.
