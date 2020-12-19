@@ -63,3 +63,8 @@ bit_is_set(sfr, bit);
 * Después de finalizar una rutina de interrupción, las interrupciones se vuelven a habilitar automáticamente, esto se debe tener en cuenta por si quieres controlar cuando habilitar o no las interrupciones (esto es importante).
 
 * En la rutina de interrupción no se debe poner casi código, una opción en poner solo "cli()" al principio para que no se produzcan más interrupciones mientras se ejecuta dicha interrupción y alguna variable tipo booleana a nivel de flag ( tipo volatile ) para poder controlar el paso por el vector de interrupción al volver de la interrupción y en función de ello actuar.
+
+## Ahorro de consumo
+
+* si no vamos a usar el ADC, este se debe deshabilitar antes de entrar en cualquier modo de bajo consumo (sleep)
+* El registro **PRR** nos permite reducir el consumo parando el reloj de distintos periféricos **(ADC,USI,temp0,temp1)**.
