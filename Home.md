@@ -6,3 +6,6 @@ Welcome to the Attiny wiki!
 
 
 ![imagen](./fotos/pinOut.jpg)
+
+* Prototipo mínimo desarrollado y compartido en EASYEDA
+[prototipo](https://oshwlab.com/jospicant/attiny_prototipo_copy)
