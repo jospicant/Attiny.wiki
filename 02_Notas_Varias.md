@@ -46,7 +46,7 @@ bit_is_set(sfr, bit);
 
 ## Clock.
 
-* Por defecto el Attiny viene con la configuración de fuses del **CKSEL** = 0010  **SUT** = 10 y **CKDIV8** = 0 (programado ), por lo que el reloj de 8MHz sufre un preescalado de 8, resultando un reloj de 1 MHz. si CKDIV8 no se programa, CKSEL =0000 (Factor de división 1 => 8Mhz ).
+* Por defecto el Attiny viene con la configuración de fuses del **CKSEL[3:0]** = 0010  **SUT[1:0]** = 10 y **CKDIV8** = 0 (programado ), por lo que el reloj de 8MHz sufre un preescalado de 8, resultando un reloj de 1 MHz. 
 
 * Podemos ver los valores de los FUSES usando por ejemplo el programador TL866 ( SW MiniPro v6.85 ):
 
