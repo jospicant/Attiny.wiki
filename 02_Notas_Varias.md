@@ -46,7 +46,7 @@ bit_is_set(sfr, bit);
 
 ## Clock
 
-![Reloj](./fotos/reloj.png)
+![Reloj](./fotos/Reloj.png)
 
 * Mediante el **FUSE CKSEL[3:0]** podremos seleccionar cual es la **fuente del reloj** principal, proveniente del reloj interno (8 MHz o 16 MHz),o oscilador externo (cristal), y con el registro de configuración **CLKPR (CLKPS[3:0]) configuramos el preescalado** del reloj seleccionado.
 
