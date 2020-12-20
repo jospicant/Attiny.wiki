@@ -12,6 +12,7 @@ Podremos deshabilitar los ***temporizadores*** , ***interface serie universal***
 Dentro de la libreria ***power.h*** de avr encontramos las siguientes macros que nos facilitan estas tareas:
 
 > Nota: estas funciones las probé en el Attiny85 y parecen no funcionar
+> seguramente algún detalle se me escapa.
 
 * power_adc_enable() - power_adc_disable()
 * power_all_enable() - power_all_disable()

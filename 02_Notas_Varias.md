@@ -44,17 +44,27 @@ bit_is_set(sfr, bit);
 
 * Si hay varias **variables globales** es más eficiente recolectarlas todas en un estructura **struct** ya que esto facilita al compilador realizar direccionamiento indirecto, el compilador podrá cargar y almacenar usando desplazamientos.
 
-## Clock.
+## Clock
 
-* Por defecto el Attiny viene con la configuración de fuses del **CKSEL[3:0]** = 0010  **SUT[1:0]** = 10 y **CKDIV8** = 0 (programado ), por lo que el reloj de 8MHz sufre un preescalado de 8, resultando un reloj de 1 MHz. 
+![Reloj](./fotos/reloj.png)
+
+* Mediante el **FUSE CKSEL[3:0]** podremos seleccionar cual es la **fuente del reloj** principal, proveniente del reloj interno (8 MHz o 16 MHz),o oscilador externo (cristal), y con el registro de configuración **CLKPR (CLKPS[3:0]) configuramos el preescalado** del reloj seleccionado.
+
+* Por defecto el Attiny viene con la configuración de fuses del **CKSEL[3:0]** = 0010  **SUT[1:0]** = 10 y **CKDIV8** = 0 (programado ), por lo que el reloj seleccionado es de 8MHz y el preescalado incial es de CLKPS=0011, obteniendo un reloj de 1 MHz.
+
+![CKSEL](./fotos/CKSEL.png)
+
+* El **Fuse CKDIV8 determina el valor del preescalado del reloj inicial**, si **CK8DIV = 1 ** (No programado), el preescalado del reloj **CLKPS = 0000" (factor de dvisión 1), si **CK8DIV = 0** ( programado), el preescalado inicial **CLKPS = 0011** (factor de división por 8). Esta caracterísca de preescalado se usa cuando el reloj fuente tiene una frecuencia mayor de la permitida por el micro, la aplicación debe hacer el preescalado correcto si se diese el caso. Por defecto viene configurado sin preescalado ( CK8DIV = 0  CLPKS =0000 ).
+
+* Inicialmente en función de CKDIV8 partiremos de un prescalado inicial y si no queremos ese preescalado, deberemos cambiarlo por software, para cambiar el preescalado debemos desactivar las interrupciones para asegurarnos que el valor de CLKPS[3:0] se graba correctamente.
+
+![CLKPS-Preecalado](./fotos/preescalado.png)
 
 * Podemos ver los valores de los FUSES usando por ejemplo el programador TL866 ( SW MiniPro v6.85 ):
 
 ![Fuses por defecto](./fotos/Fuses_1MHz.png)   
 
 * **Nota:**  check marcado es un "0" ( "0" = programado )
-
-![CKSEL](./fotos/Fuses_CKSEL.png)
 
 * **Nota:** la función **delay(ms)** coincide con el cálculo de milisegundos cuando el reloj está a 1MHz configurado.
 
@@ -64,7 +74,33 @@ bit_is_set(sfr, bit);
 
 * En la rutina de interrupción no se debe poner casi código, una opción en poner solo "cli()" al principio para que no se produzcan más interrupciones mientras se ejecuta dicha interrupción y alguna variable tipo booleana a nivel de flag ( tipo volatile ) para poder controlar el paso por el vector de interrupción al volver de la interrupción y en función de ello actuar.
 
+* Las interrupciones deben deshabilitarse cuando se quiere cambiar el preescalado del reloj para asegurarse que la esritura del cambio no se ha interrumpido.
+
 ## Ahorro de consumo
 
-* si no vamos a usar el ADC, este se debe deshabilitar antes de entrar en cualquier modo de bajo consumo (sleep)
-* El registro **PRR** nos permite reducir el consumo parando el reloj de distintos periféricos **(ADC,USI,temp0,temp1)**.
+* si no vamos a usar el ADC, este se debe deshabilitar antes de entrar en cualquier modo de bajo consumo (sleep)  
+
+* El registro **PRR** nos permite reducir el consumo parando el reloj de distintos periféricos **(ADC,USI,temp0,temp1), es conveniente deshabilitar todos los módulos que no se usen.
+
+```javaScript
+void enable_prr()
+{
+power_spi_disable();
+power_timer0_disable();
+power_timer1_disable();
+power_twi_disable();
+}
+```
+
+* Es recomendable configurar todos los pines que no se usen como salidas con resistencias **pull-up** con el fin de tener un nivel lógico definido y evitar conmutaciones innecesarias.  
+
+* Si no necesitamos un reloj de 8MHz, es conveniente usar frecuencias de reloj lo más lentas ( menor consumo ) que se necesite para nuestra aplicación ( Se configura el registro CLKPR para configurar el preescalado del reloj).
+
+
+
+```
+Ejemplo:
+
+clock_prescale_set(clock_div_4); // This divides the clock by 4
+
+```
