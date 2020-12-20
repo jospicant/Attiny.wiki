@@ -3,7 +3,7 @@
 El **Attiny85** tiene dos fuentes posibles de interrupción externa:
 
 * **INT0:** interrupción que se produce en el **pin7 (PB2)**,puede producirse por flanco o por nivel.
-* **PCINT0-PCINT5:** interrupción por cambio de estado **en los pines 5,6,7,3,5 y 5 (PB0 a PB5 )**
+* **PCINT0-PCINT5:** interrupción por cambio de estado **en los pines 1,2,3,5,6 y 7 (PB0 a PB5 )**
 
 ![PinOut](./fotos/pinOut.jpg)
 
