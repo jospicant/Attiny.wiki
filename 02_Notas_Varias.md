@@ -68,6 +68,8 @@ bit_is_set(sfr, bit);
 
 * **Nota:** la función **delay(ms)** coincide con el cálculo de milisegundos cuando el reloj está a 1MHz configurado.
 
+* **TRUCO:** Si configuramos el **FUSE CKOUT** podremos ver la señal del reloj con la que trabaja el Attiny pinchando con un osciloscopio en el pin 3 (PB4).
+
 ## Interrupciones
 
 * Después de finalizar una rutina de interrupción, las interrupciones se vuelven a habilitar automáticamente, esto se debe tener en cuenta por si quieres controlar cuando habilitar o no las interrupciones (esto es importante).
