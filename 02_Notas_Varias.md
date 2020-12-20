@@ -58,7 +58,7 @@ bit_is_set(sfr, bit);
 
 * Inicialmente en función de CKDIV8 partiremos de un prescalado inicial y si no queremos ese preescalado, deberemos cambiarlo por software, para cambiar el preescalado debemos desactivar las interrupciones para asegurarnos que el valor de CLKPS[3:0] se graba correctamente.
 
-![CLKPS-Preecalado](./fotos/preescalado.png)
+![CLKPS-Preescalado](./fotos/Preescalado.png)
 
 * Podemos ver los valores de los FUSES usando por ejemplo el programador TL866 ( SW MiniPro v6.85 ):
 
