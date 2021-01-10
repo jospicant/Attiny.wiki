@@ -18,4 +18,8 @@
 
 ![Flujo del WDT](./fotos/flujo_WDT.png)
 
+* El flujo que se debe tener en cuenta cuando ambos WDT están habilitados y queremos hacer un **BACKUP** de nuestra  información ante un cuelgue inesperado de nuestro programa es el siguiente:
+
+![Backup tras cuelgue](./fotos/Flujo_Backup_Ambos_WDT.png)
+
 ### WDT Interrupt como fuente para despertar al micro
