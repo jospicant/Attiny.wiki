@@ -18,8 +18,44 @@
 
 ![Flujo del WDT](./fotos/flujo_WDT.png)
 
-* El flujo que se debe tener en cuenta cuando ambos WDT están habilitados y queremos hacer un **BACKUP** de nuestra  información ante un cuelgue inesperado de nuestro programa es el siguiente:
+* El flujo que se debe tener en cuenta cuando ambos WDT están habilitados y queremos hacer un **BACKUP** de nuestra  información ante un cuelgue inesperado de nuestro programa es el siguiente (los cuadros con líneas discontinuas son operaxciones donde no interviene el programador, las realiza automáticamente el HW del micro ):
 
 ![Backup tras cuelgue](./fotos/Flujo_Backup_Ambos_WDT.png)
 
-### WDT Interrupt como fuente para despertar al micro
+### WDT Interrupt como fuente para despertar al micro.
+
+* Al tener su propio reloj independiente, nos permite tener solo los timers del WDT activos cuando el micro está durmiendo, conseguir bajos consumos ( 3uA ) y usar el WDT como fuente para despertar al micro cada x tiempo.
+
+* Un posible flujo para gestionar el WDT como fuente para despertar el micro se muestra en el siguiente gráfico:
+
+![wDT Wakeup](./fotos/WDT_Wakeup.png)
+
+* Si se quiere dormir y despertar de forma periódica el micro, no deshabilitaríamos **WDT Interrupt**.
+* Nota: el WDR debe estar deshabilitado.
+
+### Acciones al inicializar
+
+* El código de inicio debe chequear el **Flag de Reset de WDT ( WDRF )** y deshabilitar el modo WDR si nunca se va a usar. Esto es válido cuando el fusible WDTON no está programado, Si el fusible WDTON está programado el modo de WDR no estará activo.
+
+* Si se usa el modo WDR, se debe gestionar el flag WDRF, lo más fácil es ignorarlo (consideramos un cuelgue ocasional) pero si existe cuelgues repetidos, gestionar el WDRF nos puede ayudar a manejar los errores.
+
+* Se puede usar la **memoria no volátil** para llevar una cuenta de los resets realizados por WDR e informar si excede de cierta cantidad.
+
+## Cómo cambiar la configuración del wDT
+
+* Con el fin de que no orucrran cambios en la configuración del WDT de forma inesperada, para poder cambiar la cofiguración del WDT, se necesitan unas secuencias temporales concretas **para poder desactivar el modo WDR o el periodo del timeout**.
+
+* **Para deshabilitar el modo WDR  WDE=0** se debe:
+  1. En la misma operación poner WDE=1 y WDCE=1
+  2. antes de 4 ciclos de reloj debe poner WDE=0
+* **Para cambiar el periodo del timeout WDP** se debe:
+  1. Poner WDCE=1
+  2. antes de 4 ciclos de reloj debe poner **WDP deseado**
+
+* Cofigurar WDT interrupt mode (WDIE =1/0 ) o habilitar WDR (WDE=1) no necesita consideraciones especiales.
+
+* Las interrupciones deben deshabilitarse cuando se quiera cambiar la configuración del WDT (no haya posibilidad de interrumpir los 4 ciclos necesarios)
+
+* Podemos ver los pasos necesarios en los siguientes flujos:
+
+![WDT config](./fotos/wDT_config.png)
